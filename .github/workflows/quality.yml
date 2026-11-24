@@ -21,7 +21,7 @@ jobs:
             --environment github-actions
       - name: Audit fixture-based AI QA
         run: python -m qualityfabric.ai_quality --cases examples/ai_quality_cases.json --out reports/ai-quality.json --fail-on-policy
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: qualityfabric-python-and-dashboard
@@ -75,7 +75,7 @@ jobs:
             --playwright reports/playwright-results.json \
             --junit reports/junit-newman.xml --min-tests 7 --fail-on-gate
           python tools/export_dashboard.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: qualityfabric-playwright-newman
