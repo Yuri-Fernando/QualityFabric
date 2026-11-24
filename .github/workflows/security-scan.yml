@@ -16,7 +16,7 @@ jobs:
       - name: Python SAST scan (informational pending triage)
         continue-on-error: true
         run: bandit -r apps qualityfabric -f json -o reports/bandit.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: bandit-security-evidence
