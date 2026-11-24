@@ -1,0 +1,25 @@
+﻿case_id,requirement_id,priority,title,layer,precondition,steps,expected_result,automation_status
+TC-001,BR-001,P0,Happy path - cadastro,API,API ativa; email único,POST cliente pro válido,201; cliente CRM billing fatura criados,backend + playwright API
+TC-002,BR-001,P0,Consulta conta,API,Conta existente,GET /accounts/{id},200; payload corresponde ao cadastro,backend + Postman
+TC-003,BR-002,P0,Tabela de preços,API/SQL,Planos Basic Pro Enterprise,Criar um cliente por plano,4900/9900/19900 centavos sem divergência,backend
+TC-004,BR-003,P0,Repetição idempotente,API,Mesmo payload e mesma chave,POST idempotency duas vezes,201/200; um único invoice_id,backend + playwright API
+TC-005,BR-003,P0,Mudança de payload com chave,API,Chave previamente usada,POST com outra assinatura,409 sem faturamento extra,backend
+TC-006,BR-004,P0,Email malformado,API,API ativa,POST email sem arroba,422 sem persistir cadastro,backend + playwright API
+TC-007,BR-004,P0,Email duplicado,API/UI,Email já cadastrado,Cadastrar novamente,409 e mensagem de conflito na UI,backend + Playwright UI
+TC-008,BR-005,P0,Falha no CRM mock,API/SQL,TEST_MODE=1,POST X-Demo-Fault crm_unavailable,503; nenhuma linha de domínio na base,backend
+TC-009,BR-005,P0,Falha no billing mock,API/SQL,TEST_MODE=1,POST X-Demo-Fault billing_unavailable,503; rollback na base local,backend
+TC-010,BR-001,P0,Links de integração,API,Conta criada,GET mock Salesforce e Cbill,200; _mock true; ids existentes,playwright API + Postman
+TC-011,BR-002,P0,Fatura com preço consistente,SQL,Cliente ativo,JOIN invoice e billing por account,Todos valores coincidentes,backend + SQL CLI
+TC-012,BR-006,P0,Controle positivo de duplicidade,SQL,TEST_MODE=1,Injetar duplicate_invoice,Oráculo detecta cardinalidade maior que um,backend
+TC-013,BR-007,P1,API protegida,API,Nenhuma API key,GET ou POST endpoint protegido,401; sem dados de negócio,backend + Postman
+TC-014,BR-008,P1,Cadastro UI funcional,Web,Navegador em sessão limpa,Preencher nome email plano e enviar,Mensagem de ativação; cliente visível,Playwright UI
+TC-015,BR-008,P1,Erro UI controlado,Web,Email já cadastrado,Cadastrar email repetido pelo browser,Mensagem clara; nenhum cadastro duplicado,Playwright UI
+TC-016,BR-009,P1,Labels e contraste automatizados,Web,UI aberta,Executar axe WCAG 2.1 A/AA,Nenhuma violação detectável automaticamente,Playwright axe; sem execução inicial
+TC-017,BR-009,P1,Navegação por teclado,Web manual,UI carregada,Tab Shift+Tab Enter e foco visível,Todos controles operáveis sem mouse,Manual pendente
+TC-018,BR-010,P1,Contrato OpenAPI,Contrato,App importável,Consultar OpenAPI e esquema AccountCreate,Rotas e campos obrigatórios estáveis,pytest contract
+TC-019,BR-011,P1,Coleção API portátil,API,App ativa e Newman instalado,Executar collection v2.1,Todos assertions Postman passam,Newman não executado inicialmente
+TC-020,BR-012,P0,Reconciliação entre sistemas,SQL,Conta com integrações,LEFT JOIN Accounts CRM Billing,Nenhum vínculo ausente,SQL CLI
+TC-021,BR-012,P0,Duplicidade e orphan,SQL,Dados sintéticos,Checar invoice sem account e agrupamentos,Nenhum invoice órfão ou duplicado,SQL CLI
+TC-022,BR-013,P1,Revisão da privacidade de trace,Segurança,Trace gerada,Abrir report e procurar dados privados,Nenhum dado real; anexos sintéticos,Manual pendente
+TC-023,BR-014,P1,CI e quality gate,DevOps,GitHub Actions configurado,Rodar push e baixar artefatos,Artifacts JUnit HTML e falha quando gate reprova,Execução GitHub pendente
+TC-024,BR-015,P2,IA com revisão humana,IA,Requisitos sintéticos,Executar script offline ou LLM opt-in,"Ideias geradas, não certificadas nem publicadas",CLI

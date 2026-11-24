@@ -1,0 +1,31 @@
+{
+  "name": "qualityfabric-qa-lab",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regression": "playwright test --grep @regression",
+    "test:api": "playwright test tests/api",
+    "test:a11y": "playwright test tests/accessibility",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:report": "playwright show-report",
+    "typecheck": "tsc --noEmit",
+    "test:postman": "newman run postman/QualityFabric.postman_collection.json -e postman/local.postman_environment.json -r cli,junit --reporter-junit-export reports/junit-newman.xml",
+    "test:resilience": "playwright test tests/resilience",
+    "test:mobile": "playwright test tests/e2e/responsive-and-security.spec.ts",
+    "test:quality-hub": "python -m pytest tests/analytics -v",
+    "serve:hub": "python -m uvicorn apps.quality_hub.main:app --host 127.0.0.1 --port 8088",
+    "quality:ingest": "python -m qualityfabric.cli ingest --project TelecomFlow --build-id local --junit reports/junit-python.xml --coverage reports/coverage.xml",
+    "test:ai-quality": "python -m qualityfabric.ai_quality --cases examples/ai_quality_cases.json --out reports/ai-quality.json --fail-on-policy"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.11.0",
+    "@playwright/test": "^1.56.1",
+    "@types/node": "^22.15.0",
+    "typescript": "^5.9.3",
+    "newman": "^6.2.0"
+  }
+}

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TelecomFlow | QualityFabric Demo</title><link rel="stylesheet" href="/app.css"></head>
+<body><header><div class="shell top"><div class="brand"><span class="mark">QF</span><div><strong>TelecomFlow</strong><small>QualityFabric • Ambiente de demonstração</small></div></div><span class="pill">CRM + Billing / mocks</span></div></header>
+<main class="shell"><section class="hero"><div><p class="eyebrow">QUALIDADE DE SOFTWARE • LABORATÓRIO DE TESTES</p><h1>Operação de clientes,<br><em>sem surpresas.</em></h1><p class="subtitle">Cadastro, CRM e faturamento em um único fluxo observável. Dados sintéticos e integrações simuladas.</p></div><div class="hero-score"><span>QA READY</span><strong>4</strong><small>camadas sob teste</small></div></section>
+<section class="summary" aria-label="Indicadores"><article><span>Clientes cadastrados</span><strong id="metric-accounts">—</strong></article><article><span>Faturas geradas</span><strong id="metric-invoices">—</strong></article><article><span>Valor faturado</span><strong id="metric-total">—</strong></article></section>
+<div class="columns"><section class="panel"><div class="panel-head"><div><p class="eyebrow">NOVO CLIENTE</p><h2>Ativação de assinatura</h2></div><span class="step">01 / Cadastro</span></div>
+<form id="account-form"><label for="full_name">Nome completo</label><input id="full_name" name="full_name" minlength="2" maxlength="100" required placeholder="Ex.: Alex Martins" autocomplete="name">
+<label for="email">E-mail</label><input type="email" id="email" name="email" required placeholder="alex@exemplo.com" autocomplete="email">
+<label for="plan">Plano</label><select id="plan" name="plan"><option value="basic">Basic — R$ 49,00 / mês</option><option value="pro">Pro — R$ 99,00 / mês</option><option value="enterprise">Enterprise — R$ 199,00 / mês</option></select>
+<button id="submit-account" type="submit">Criar cliente e ativar</button><p role="status" aria-live="polite" id="form-status" class="status"></p></form></section>
+<section class="panel"><div class="panel-head"><div><p class="eyebrow">VISÃO OPERACIONAL</p><h2>Últimas ativações</h2></div><button type="button" class="outline" id="refresh">Atualizar</button></div><div id="account-list" aria-live="polite"><p class="empty">Nenhum cliente carregado.</p></div></section></div>
+<footer>Ambiente de demonstração com adaptadores simulados de CRM e faturamento. • <a href="/docs">Documentação OpenAPI</a></footer></main>
+<script src="/app.js"></script></body></html>

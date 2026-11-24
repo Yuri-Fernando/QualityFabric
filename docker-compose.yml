@@ -1,0 +1,33 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: qualityfabric
+      POSTGRES_USER: quality
+      POSTGRES_PASSWORD: quality
+    ports: ["127.0.0.1:5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U quality -d qualityfabric"]
+      interval: 5s
+      timeout: 5s
+      start_period: 30s
+      retries: 24
+    volumes: ["qualityfabric_db:/var/lib/postgresql/data"]
+  app:
+    build: .
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      DATABASE_URL: postgresql+psycopg://quality:quality@db:5432/qualityfabric
+      DEMO_API_KEY: demo-local-key
+      TEST_MODE: "1"
+    ports: ["127.0.0.1:8000:8000"]
+  quality-hub:
+    build: .
+    command: ["uvicorn", "apps.quality_hub.main:app", "--host", "0.0.0.0", "--port", "8088"]
+    environment:
+      QUALITY_HUB_DB: /app/reports/quality-hub.sqlite3
+    volumes: ["./reports:/app/reports"]
+    ports: ["127.0.0.1:8088:8088"]
+volumes:
+  qualityfabric_db:

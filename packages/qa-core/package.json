@@ -1,0 +1,10 @@
+{
+  "name": "@quality-fabric/core",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Portable Playwright API clients, fixtures, assertions and synthetic identifiers",
+  "peerDependencies": {
+    "@playwright/test": ">=1.50.0"
+  }
+}

@@ -1,0 +1,86 @@
+name: QualityFabric QA Platform — Evidence Pipeline
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  python-qa-and-hub:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.10'}
+      - name: Install Python dependencies
+        run: python -m pip install -e '.[dev]'
+      - name: Run Python suites, gate, local HTTP smoke and dashboard export
+        run: |
+          python -m scripts.run_quality \
+            --build-id "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-python" \
+            --environment github-actions
+      - name: Audit fixture-based AI QA
+        run: python -m qualityfabric.ai_quality --cases examples/ai_quality_cases.json --out reports/ai-quality.json --fail-on-policy
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qualityfabric-python-and-dashboard
+          path: |
+            reports/runs/
+            reports/*.json
+            reports/*.html
+            reports/*.sqlite3
+          retention-days: 14
+
+  playwright-postman:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.10'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22', cache: npm}
+      - run: python -m pip install -e '.[dev]'
+      - name: Install Node tooling
+        run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - name: Execute Postman / Newman collection against local mock demo
+        run: |
+          mkdir -p reports
+          python -m uvicorn apps.demo_crm.main:app --port 8000 --host 127.0.0.1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          python - <<'PY'
+          import time, urllib.request
+          for i in range(60):
+              try:
+                  urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=1)
+                  break
+              except Exception:
+                  time.sleep(0.5)
+          else:
+              raise SystemExit('Demo server did not start')
+          PY
+          npm run test:postman
+      - run: npx playwright install --with-deps chromium
+      - name: Execute Playwright UI, API, resilience and axe
+        run: npx playwright test --project=chromium
+      - name: Validate browser JUnit
+        run: python tools/gate.py reports/junit-playwright.xml --min-tests 7
+      - name: Ingest Playwright JSON (retries) + Newman JUnit
+        run: |
+          python -m qualityfabric.cli ingest \
+            --project TelecomFlow-BrowserAPI --build-id "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-web" \
+            --branch "$GITHUB_REF_NAME" --environment github-actions \
+            --playwright reports/playwright-results.json \
+            --junit reports/junit-newman.xml --min-tests 7 --fail-on-gate
+          python tools/export_dashboard.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qualityfabric-playwright-newman
+          path: |
+            playwright-report/
+            test-results/
+            reports/
+          retention-days: 14

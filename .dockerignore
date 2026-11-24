@@ -1,0 +1,9 @@
+**
+!Dockerfile
+!pyproject.toml
+!apps/
+!apps/**
+!qualityfabric/
+!qualityfabric/**
+**/__pycache__/
+**/*.pyc

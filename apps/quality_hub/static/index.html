@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="QualityFabric — métricas de qualidade de software baseadas em evidências reais de testes">
+<title>QualityFabric / Quality Command Center</title><link rel="stylesheet" href="/hub.css">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" aria-label="Navegação principal">
+ <a class="brand" href="#overview"><span class="brand-logo">Q<span class="brand-spark">✦</span></span><span><strong>qualityfabric</strong><small>QUALITY INTELLIGENCE</small></span></a>
+ <span class="nav-label">WORKSPACE</span>
+ <a class="nav-link active" href="#overview" aria-current="page"><span class="nav-icon">▦</span> Overview <span class="nav-pin"></span></a>
+ <a class="nav-link" href="#trends"><span class="nav-icon">⌁</span> Trends & reliability</a>
+ <a class="nav-link" href="#suites"><span class="nav-icon">▤</span> Test suites</a>
+ <a class="nav-link" href="#history"><span class="nav-icon">◴</span> Execution history</a>
+ <a class="nav-link" href="#failures"><span class="nav-icon">⊘</span> Failure triage</a>
+ <span class="nav-label margin-top">PLATFORM</span>
+ <a class="nav-link" target="_blank" rel="noopener" href="/docs"><span class="nav-icon">{ }</span> Analytics API</a>
+ <a class="nav-link" target="_blank" rel="noopener" href="http://127.0.0.1:8000/docs"><span class="nav-icon">↗</span> Demo API</a>
+ <div class="sidebar-bottom"><div class="service-health"><span class="live-dot"></span> Local observability</div><p>Não expõe dados de produção.<br>Somente evidências importadas.</p><span class="build-mark">v2.0 • QUALITY ENGINEERING</span></div>
+</aside>
+<main class="content" id="overview">
+  <header class="topbar"><div class="breadcrumbs">WORKSPACE <span>/</span> ENGINEERING <span>/</span> <strong>OVERVIEW</strong></div><div class="top-right"><span class="environment-label"><span class="live-dot"></span>LOCAL ENVIRONMENT</span><span class="avatar" aria-hidden="true">QF</span></div></header>
+  <div class="workspace">
+    <div class="page-header"><div><p class="kicker">QUALITY OBSERVABILITY / LIVE EVIDENCE</p><h1>Quality Command <span>Center<span class="title-period">.</span></span></h1><p class="lede">Uma visão operacional para avaliar testes, risco de release e confiabilidade dos builds, com trilha até o caso executado.</p></div><div class="header-actions"><label for="project-select" class="select-label">Projeto</label><select id="project-select" aria-label="Filtrar por projeto"><option value="all">Todos os projetos</option></select><label for="time-select" class="sr-only">Janela de execuções</label><select id="time-select" aria-label="Quantidade de execuções"><option value="10">Últimas 10</option><option value="20" selected>Últimas 20</option><option value="50">Últimas 50</option></select><button class="outline-btn" id="reload" type="button" title="Atualizar"><span aria-hidden="true">↻</span> Atualizar</button></div></div>
+    <section class="hero" aria-label="Estado do último quality gate"><div class="hero-spot"><span class="hero-ring"><span id="gate-symbol">●</span></span><div><div class="hero-caption">RELEASE READINESS / QUALITY GATE</div><h2 id="gate-title">Aguardando evidências</h2><p id="gate-detail">Importe um relatório JUnit para iniciar a avaliação.</p></div></div><div class="hero-run"><span class="hero-caption">ÚLTIMA EXECUÇÃO</span><strong id="last-run">—</strong><small id="last-run-time">Sem registro</small></div></section>
+    <div class="section-top"><h2>Key quality signals</h2><span class="section-note" id="metric-provenance">Dados verificáveis · Sem valores estimados</span></div>
+    <section class="metric-grid" aria-label="Indicadores principais">
+      <article class="metric"><div class="metric-head"><span>Pass rate</span><span class="metric-glyph">◉</span></div><strong id="kpi-pass-rate">—</strong><div class="metric-bottom" id="hint-pass-rate">Casos executados</div><div class="metric-progress"><div id="pass-bar" style="width:0"></div></div></article>
+      <article class="metric"><div class="metric-head"><span>Test execution</span><span class="metric-glyph">▦</span></div><strong id="kpi-tests">—</strong><div class="metric-bottom" id="hint-tests">Total, aprovados e falhas</div></article>
+      <article class="metric"><div class="metric-head"><span>Line coverage</span><span class="metric-glyph">◇</span></div><strong id="kpi-coverage">—</strong><div class="metric-bottom" id="hint-coverage">Cobertura de linhas da aplicação</div><div class="metric-progress"><div id="coverage-bar" style="width:0"></div></div></article>
+      <article class="metric"><div class="metric-head"><span>Flaky retries</span><span class="metric-glyph">⇄</span></div><strong id="kpi-flaky">—</strong><div class="metric-bottom">Retries que falharam antes de passar</div></article>
+      <article class="metric"><div class="metric-head"><span>Performance p95</span><span class="metric-glyph">◷</span></div><strong id="kpi-p95">—</strong><div class="metric-bottom">Latência HTTP k6 em ms</div></article>
+      <article class="metric"><div class="metric-head"><span>Defeitos abertos</span><span class="metric-glyph">⚑</span></div><strong id="kpi-defects">—</strong><div class="metric-bottom">Baseado em registros importados</div></article>
+    </section>
+    <div class="two-columns" id="trends">
+      <section class="panel trend"><div class="panel-heading"><div><p class="panel-eyebrow">DELIVERY CONFIDENCE</p><h2>Taxa de aprovação por build</h2></div><span class="legend"><i></i> Sucesso (%)</span></div><div id="chart-trend" class="chart-box" role="img" aria-label="Evolução da taxa de aprovação"><p class="empty">Sem execuções suficientes para tendência.</p></div><div class="chart-foot"><span>Últimas execuções importadas</span><span>Builds com evidência real</span></div></section>
+      <section class="panel suite-panel" id="suites"><div class="panel-heading"><div><p class="panel-eyebrow">TEST EXECUTION</p><h2>Distribuição por suíte</h2></div><span class="mini-pill">LATEST RUN</span></div><div id="suite-bars" class="suite-bars"><p class="empty">Nenhuma suíte importada.</p></div><p class="panel-caption">O agrupamento utiliza o atributo <code>classname</code> do JUnit ou a hierarquia Playwright.</p></section>
+    </div>
+    <div class="two-columns secondary-row">
+      <section class="panel" id="history"><div class="panel-heading"><div><p class="panel-eyebrow">AUDIT TRAIL</p><h2>Histórico de execuções</h2></div><a class="text-link" id="export-csv" href="/api/analytics/export.csv">Exportar CSV ↗</a></div><div class="table-scroll"><table><thead><tr><th>Build / Projeto</th><th>Testes</th><th>Pass rate</th><th>Gate</th><th>Registrado</th></tr></thead><tbody id="history-rows"><tr><td colspan="5" class="empty">Nenhum build.</td></tr></tbody></table></div></section>
+      <section class="panel" id="failures"><div class="panel-heading"><div><p class="panel-eyebrow">TRIAGE & SIGNAL</p><h2>Falhas recentes</h2></div><span class="mini-pill" id="failure-label">LAST BUILD</span></div><div id="failure-items"><p class="empty">Nenhum caso com falha no último build.</p></div><div class="risk-foot"><span><span class="small-dot"></span> Instabilidade histórica candidata: <strong id="inconsistent">—</strong></span><span class="subtle">Não equivale a flaky comprovado</span></div></section>
+    </div>
+    <section class="evidence-bar"><span class="shield">✓</span><div><strong>Evidence-first engineering</strong><p id="data-disclaimer">Os indicadores são calculados apenas a partir de relatórios importados. Campos sem evidência aparecem como —, nunca como zero fabricado.</p></div><code>JUnit XML · Coverage XML · Playwright JSON · k6</code></section>
+    <footer>QUALITYFABRIC QA • LOCAL REPORTING ONLY <span>Integrações Salesforce e Cbill da aplicação de exemplo são mocks.</span></footer>
+  </div>
+</main>
+</div>
+<dialog id="detail-dialog" aria-labelledby="detail-title"><div class="dialog-head"><h2 id="detail-title">Casos do build</h2><button id="dialog-close" class="outline-btn" type="button">Fechar ×</button></div><div class="table-scroll"><table><thead><tr><th>Suite / Caso</th><th>Status</th><th>Duração</th></tr></thead><tbody id="dialog-cases"></tbody></table></div></dialog>
+<script src="/hub.js" defer></script>
+</body>
+</html>

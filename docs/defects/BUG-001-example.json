@@ -1,0 +1,13 @@
+{
+  "title": "[QA][Billing] Duplicated invoice after provisioning",
+  "severity": "Critical",
+  "steps": [
+    "Open the local TelecomFlow demo with TEST_MODE=1",
+    "Submit a valid new account with X-Demo-Fault: duplicate_invoice",
+    "Run tools/verify_db.py against the same database",
+    "Inspect invoice cardinality by account_id"
+  ],
+  "expected": "One invoice per activated customer, matching their plan amount",
+  "actual": "A purposely injected defect causes two invoices for one customer",
+  "evidence": "Generated locally using the opt-in mutation scenario; not an actual production incident"
+}

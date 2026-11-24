@@ -1,0 +1,12 @@
+{
+  "uid":"qualityfabric-qa", "title":"QualityFabric — Quality Engineering", "tags":["qualityfabric","qa"],
+  "timezone":"browser", "schemaVersion":40, "version":1, "refresh":"15s", "time":{"from":"now-1h","to":"now"},
+  "panels":[
+    {"id":1,"type":"stat","title":"Tests executed (latest)","gridPos":{"h":5,"w":6,"x":0,"y":0},"datasource":{"type":"prometheus","uid":"qf-prometheus"},"targets":[{"expr":"qualityfabric_tests_total","legendFormat":"{{project}}"}]},
+    {"id":2,"type":"stat","title":"Tests passed","gridPos":{"h":5,"w":6,"x":6,"y":0},"datasource":{"type":"prometheus","uid":"qf-prometheus"},"targets":[{"expr":"qualityfabric_tests_passed","legendFormat":"{{project}}"}]},
+    {"id":3,"type":"stat","title":"Failures","gridPos":{"h":5,"w":6,"x":12,"y":0},"datasource":{"type":"prometheus","uid":"qf-prometheus"},"targets":[{"expr":"qualityfabric_tests_failed","legendFormat":"{{project}}"}]},
+    {"id":4,"type":"stat","title":"Release gate (1=pass)","gridPos":{"h":5,"w":6,"x":18,"y":0},"datasource":{"type":"prometheus","uid":"qf-prometheus"},"targets":[{"expr":"qualityfabric_quality_gate_pass","legendFormat":"{{project}}"}]},
+    {"id":5,"type":"timeseries","title":"Python line coverage (%)","gridPos":{"h":9,"w":12,"x":0,"y":5},"datasource":{"type":"prometheus","uid":"qf-prometheus"},"targets":[{"expr":"qualityfabric_coverage_percent","legendFormat":"{{project}}"}]},
+    {"id":6,"type":"timeseries","title":"k6 HTTP p95 (ms) - when measured","gridPos":{"h":9,"w":12,"x":12,"y":5},"datasource":{"type":"prometheus","uid":"qf-prometheus"},"targets":[{"expr":"qualityfabric_k6_p95_ms","legendFormat":"{{project}}"}]}
+  ]
+}
