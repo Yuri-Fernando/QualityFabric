@@ -24,7 +24,7 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.11.0",
     "@playwright/test": "^1.56.1",
-    "@types/node": "^22.15.0",
+    "@types/node": "^26.6.11",
     "typescript": "^5.9.3",
     "newman": "^6.2.0"
   }
