@@ -323,10 +323,19 @@ Os dados da demonstração são sintéticos. As medições são resultados execu
 - [BuildingEdge BMS Lab](https://github.com/Yuri-Fernando/BuildingEdge-BMS-Lab) — telemetria, validação de falhas e observabilidade.
 - [ReconPilot AI](https://github.com/Yuri-Fernando/reconpilot-ai) — regras determinísticas e validação de fluxos de reconciliação.
 
-## 👤 Autor
+---
 
-Yuri Fernando · [GitHub](https://github.com/Yuri-Fernando)
+## 🤖 Autor
+
+**Yuri Fernando Dubbern**
+
+Engenharia Elétrica · Ciência da Computação · Inteligência Artificial ·
+Sistemas Embarcados · Projeto de Hardware · Pesquisa e Desenvolvimento
+
+[LinkedIn](https://www.linkedin.com/in/yuridubbern) · [GitHub](https://github.com/Yuri-Fernando) · [Lattes](http://lattes.cnpq.br/7151392692642166) · [Linktree](https://linktr.ee/yuri.f.dubbern)
+
+---
 
 ## Licença
 
-[MIT](LICENSE).
+MIT — ver [LICENSE](LICENSE).
