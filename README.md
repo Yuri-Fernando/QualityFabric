@@ -277,18 +277,23 @@ Use relatórios produzidos pelo runner do projeto. O parâmetro `--run-id` permi
 
 ## 📁 Estrutura do Repositório
 
-~~~text
-apps/              TelecomFlow e Quality Hub
-qualityfabric/     Importação de evidências, análise e CLI
-packages/qa-core/  Componentes reutilizáveis de automação
-tests/             Backend, contrato, analytics, IA, navegador, API e carga
-postman/           Coleção de API e ambiente local
-observability/     Configuração Prometheus e provisionamento Grafana
-scripts/           Pipeline local, smoke HTTP, setup e validação estática
-tools/             Gate, SQL, exportação, instalação modular e adaptadores
-docs/              Arquitetura, operação, evidências e documentação de testes
-.github/workflows/ Pipeline CI e sinalização de dependências
-~~~
+```text
+QualityFabric/
+├── apps/                   # demo_crm/ (TelecomFlow) · quality_hub/
+├── qualityfabric/          # importação de evidências, análise e CLI
+├── packages/qa-core/       # componentes reutilizáveis de automação
+├── tests/                  # backend, contrato, analytics, IA, e2e, API, carga, acessibilidade
+├── postman/                # coleção de API e ambiente local
+├── observability/          # Prometheus e provisionamento Grafana
+├── scripts/                # pipeline local, smoke HTTP, setup e validação estática
+├── tools/                  # gate, SQL, exportação, instalação modular e adaptadores
+├── examples/ · sql/        # exemplos de uso e consultas
+├── docs/                   # arquitetura, operação, evidências, defects/, images/
+├── .github/workflows/      # pipeline CI e sinalização de dependências
+└── docker-compose*.yml · Dockerfile · Makefile · pyproject.toml · package.json · LICENSE
+```
+
+Não versionado (ver [`.gitignore`](.gitignore)): `.env`, bancos locais (`qualityfabric*.db`), `node_modules/`, relatórios de execução (`reports/`, `playwright-report/`, `test-results/`), builds, caches e ambientes virtuais.
 
 ## 📚 Documentação
 
